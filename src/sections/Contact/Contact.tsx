@@ -154,7 +154,7 @@ export const Contact = () => {
                           onChange={handleChange}
                           placeholder="What's your name?"
                           required
-                          className="w-full bg-white border border-black/10 rounded-[14px] px-4 py-3.5 text-[#111111] placeholder:text-gray-400 text-base outline-none transition-all duration-200 focus:border-primary/50 focus:bg-white focus:shadow-[0_0_15px_-3px_rgba(var(--color-primary),0.15)] hover:border-black/20"
+                          className="w-full bg-surface border border-border rounded-[14px] px-4 py-3.5 text-text-primary placeholder:text-text-muted text-base outline-none transition-all duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 hover:border-border/80"
                         />
                       </div>
                       
@@ -169,7 +169,7 @@ export const Contact = () => {
                           onChange={handleChange}
                           placeholder="What's your email?"
                           required
-                          className="w-full bg-white border border-black/10 rounded-[14px] px-4 py-3.5 text-[#111111] placeholder:text-gray-400 text-base outline-none transition-all duration-200 focus:border-primary/50 focus:bg-white focus:shadow-[0_0_15px_-3px_rgba(var(--color-primary),0.15)] hover:border-black/20"
+                          className="w-full bg-surface border border-border rounded-[14px] px-4 py-3.5 text-text-primary placeholder:text-text-muted text-base outline-none transition-all duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 hover:border-border/80"
                         />
                       </div>
                     </div>
@@ -199,7 +199,7 @@ export const Contact = () => {
                         onChange={handleChange}
                         placeholder="Write your message here..."
                         required
-                        className="w-full min-h-[160px] resize-y bg-white border border-black/10 rounded-[14px] px-4 py-3.5 text-[#111111] placeholder:text-gray-400 text-base outline-none transition-all duration-200 focus:border-primary/50 focus:bg-white focus:shadow-[0_0_15px_-3px_rgba(var(--color-primary),0.15)] hover:border-black/20"
+                        className="w-full min-h-[160px] resize-y bg-surface border border-border rounded-[14px] px-4 py-3.5 text-text-primary placeholder:text-text-muted text-base outline-none transition-all duration-200 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 hover:border-border/80"
                       ></textarea>
                     </div>
                     
@@ -207,9 +207,8 @@ export const Contact = () => {
                       <button 
                         type="submit"
                         disabled={isSubmitting}
-                        className="group relative w-full sm:w-auto overflow-hidden rounded-[14px] bg-primary px-8 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_20px_-6px_rgba(var(--color-primary),0.5)] active:translate-y-0 active:shadow-none disabled:opacity-70 disabled:pointer-events-none"
+                        className="group relative w-full sm:w-auto overflow-hidden rounded-[14px] bg-primary px-8 py-3.5 text-sm font-semibold text-background transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md active:translate-y-0 active:shadow-none disabled:opacity-70 disabled:pointer-events-none"
                       >
-                        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-[150%] group-hover:translate-x-[150%] transition-transform duration-1000 ease-in-out" />
                         
                         <span className="relative flex items-center justify-center gap-2.5">
                           {isSubmitting ? (

@@ -70,7 +70,7 @@ export const Hero = () => {
               <Button 
                 size="lg" 
                 onClick={handleScrollToProjects}
-                className="w-full sm:w-auto group relative overflow-hidden shadow-[0_8px_40px_-12px_rgba(var(--color-primary),0.4)] hover:shadow-[0_12px_50px_-12px_rgba(var(--color-primary),0.6)] transition-all duration-500 px-8"
+                className="w-full sm:w-auto group relative overflow-hidden shadow-sm hover:shadow-md border border-white/5 hover:border-white/10 hover:-translate-y-0.5 transition-all duration-500 px-8"
               >
                 <span className="relative z-10 flex items-center font-semibold tracking-wide">
                   View Projects
@@ -122,7 +122,7 @@ export const Hero = () => {
             <img 
               src="/iso-tech-sculpture.png" 
               alt="Vaisakh Mohan - Software Developer" 
-              className="relative w-full h-auto -translate-y-12 md:-translate-y-20 lg:-translate-y-14 lg:-translate-x-4 scale-[1.4] sm:scale-[1.55] lg:scale-[1.75] origin-center pointer-events-none"
+              className="relative w-full h-auto -translate-y-12 md:-translate-y-20 lg:-translate-y-14 lg:-translate-x-4 scale-[1.4] sm:scale-[1.55] lg:scale-[1.75] origin-center pointer-events-none saturate-[0.8] brightness-[0.95] contrast-[1.1]"
               style={{
                 maskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 50%, transparent 100%)',
                 WebkitMaskImage: 'radial-gradient(ellipse 80% 80% at 50% 50%, black 50%, transparent 100%)'

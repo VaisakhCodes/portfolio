@@ -25,13 +25,7 @@ function App() {
           className="flex flex-col min-h-screen w-full"
         >
           {/* Premium Background Atmosphere */}
-          <div className="fixed inset-0 z-[-1] pointer-events-none">
-        {/* Subtle indigo ambient glow behind Hero (top right) */}
-        <div className="absolute top-[10%] right-[10%] w-[800px] h-[800px] rounded-full blur-[150px] pointer-events-none" style={{ background: 'rgba(99,102,241,0.10)' }} />
-        {/* Faint glow near lower-left */}
-        <div className="absolute bottom-[10%] left-[5%] w-[600px] h-[600px] rounded-full blur-[150px] pointer-events-none" style={{ background: 'rgba(124,58,237,0.06)' }} />
-      </div>
-
+          <div className="fixed inset-0 z-[-1] pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-surface/20 via-background to-background" />
       <a 
         href="#main-content" 
         className="fixed top-0 left-0 -translate-y-full focus:translate-y-0 z-50 bg-primary text-text-primary p-4 transition-transform focus:outline-none focus:ring-2 focus:ring-primary-hover focus:ring-offset-2"

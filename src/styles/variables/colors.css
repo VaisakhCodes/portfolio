@@ -1,24 +1,24 @@
 :root {
   /* Primitive Colors */
-  --primitive-primary-default: #7C3AED;
-  --primitive-primary-hover: #6D28D9;
-  --primitive-primary-active: #5B21B6;
-  --primitive-primary-soft: #A78BFA;
+  --primitive-primary-default: #D4A017;
+  --primitive-primary-hover: #C29112;
+  --primitive-primary-active: #AB7F0D;
+  --primitive-primary-soft: #D4A017;
 
   --primitive-secondary-cyan: #06B6D4;
 
-  --primitive-neutral-background: #080808;
-  --primitive-neutral-surface1: #121212;
+  --primitive-neutral-background: #0B0B0C;
+  --primitive-neutral-surface1: #151515;
   --primitive-neutral-surface2: #1A1A1A;
   --primitive-neutral-surface3: #262626;
-  --primitive-neutral-border: #333333;
-  --primitive-neutral-divider: #404040;
+  --primitive-neutral-border: rgba(255,255,255,0.08);
+  --primitive-neutral-divider: rgba(255,255,255,0.12);
 
-  --primitive-typography-primary: #F8FAFC;
-  --primitive-typography-secondary: #CBD5E1;
-  --primitive-typography-muted: #94A3B8;
-  --primitive-typography-disabled: #64748B;
-  --primitive-typography-inverse: #0F172A;
+  --primitive-typography-primary: #F3F4F6;
+  --primitive-typography-secondary: #9CA3AF;
+  --primitive-typography-muted: #6B7280;
+  --primitive-typography-disabled: #4B5563;
+  --primitive-typography-inverse: #0B0B0C;
 
   --primitive-semantic-success: #10B981;
   --primitive-semantic-warning: #F59E0B;

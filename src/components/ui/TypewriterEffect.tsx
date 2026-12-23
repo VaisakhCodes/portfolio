@@ -63,7 +63,7 @@ export const TypewriterEffect = () => {
       {/* Actual animated text */}
       <span 
         className="absolute top-0 left-0 w-full h-full"
-        style={{ color: 'var(--color-primary)', opacity: 0.9 }}
+        style={{ color: 'var(--color-primary)', opacity: 0.8 }}
       >
         {text}
         {!prefersReducedMotion && (
