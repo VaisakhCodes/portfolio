@@ -1,33 +1,76 @@
-# React + TypeScript + Vite
+# Vaisakh Mohan — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal developer portfolio built with React, TypeScript, Vite, and Tailwind CSS, showcasing five live full-stack and AI web applications.
 
-Currently, two official plugins are available:
+**Live site:** [vaisakhmohan.netlify.app](https://vaisakhmohan.netlify.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Overview
 
-## React Compiler
+- Initial `001`–`100` loading screen with progress bar, synced to a `Software Developer` typewriter Hero and matte graphite 3D keyboard visual.
+- Seamless dark canvas (`#0B0B0C`) with warm amber accents (`#D4A017`), `Geist Variable` typography, and Framer Motion scroll-reveal animations.
+- Five-project auto-rolling circular carousel with touch swipe, pagination indicators, real app screenshots, and case study modals.
+- Minimal navigation (`Home`, `About`, `Projects`, `Contact`), About section with portrait and MCA details, EmailJS contact form, and centered footer.
+- Responsive across desktop, tablet, and mobile with `prefers-reduced-motion` support.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Featured Projects
 
-## Expanding the Oxlint configuration
+| Project | Summary | Stack |
+| --- | --- | --- |
+| **CiteBench** | AI evaluation benchmark web application with overview and spot-check endpoints | Python, FastAPI, React, Vite |
+| **SlotGuard** | Appointment scheduling AI assistant with conflict resolution, step limits, and email confirmation | Python, FastAPI, React, Gemini API, Vercel |
+| **ReceiptLens** | Bill-to-expense extractor for printed, handwritten, and crumpled English and Malayalam bills | React, JavaScript, Vanilla CSS, Gemini API, Vercel |
+| **DocuCite** | Grounded PDF RAG app supporting up to 50 MB / 500 pages with page-cited answers | React, Vite, Google AI Studio API, Vercel |
+| **TutorFlow** | Tutoring management platform with role-based access, scheduling, and AI session notes | Next.js, TypeScript, Tailwind CSS, Supabase, Gemini API |
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+Live demos and case studies for all five projects are linked directly on [vaisakhmohan.netlify.app](https://vaisakhmohan.netlify.app/).
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## Tech Stack
+
+- **Core:** React, TypeScript, Vite 8
+- **Styling & Motion:** Tailwind CSS, Framer Motion, Lucide React
+- **Contact & Tooling:** EmailJS, Oxlint
+
+## Project Structure
+
+```text
+public/
+  images/projects/     # PNG screenshots for the five projects
+  favicon.svg
+  iso-tech-sculpture-graphite.webp
+  portrait.webp
+  share.jpg
+src/
+  components/
+    layout/            # Navbar, Footer, layout wrappers
+    portfolio/         # Carousel cards, case study modal, ScrollReveal, ProjectMedia
+    ui/                # LoadingScreen, TypewriterEffect, Button, Modal, Toast
+  data/                # navigation.ts, profile.ts, projects.ts
+  sections/            # Hero, About, Projects, Contact
+  styles/              # portfolio.css and global styles
+  types/               # project.ts
+  App.tsx
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Running Locally
 
+```bash
+git clone [https://github.com/VaisakhCodes/portfolio.git](https://github.com/VaisakhCodes/portfolio.git)
+cd portfolio
+npm install
+npm run dev
+```
+
+To build for production:
+
+```bash
+npm run build
+```
+
+> The contact form uses EmailJS. Configure your EmailJS keys in a local `.env` file (kept out of version control) when testing form submissions locally.
+
+## Contact
+
+- **Website:** [vaisakhmohan.netlify.app](https://vaisakhmohan.netlify.app/)
+- **GitHub:** [github.com/VaisakhCodes](https://github.com/VaisakhCodes)
+- **LinkedIn:** [linkedin.com/in/vaisakh-mohan](https://linkedin.com/in/vaisakh-mohan)
+- **Email:** [vaisakhmohan002@gmail.com](mailto:vaisakhmohan002@gmail.com)
