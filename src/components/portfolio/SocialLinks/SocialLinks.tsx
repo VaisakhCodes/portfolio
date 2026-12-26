@@ -32,11 +32,11 @@ export const SocialLinks = ({
   ...props
 }: SocialLinksProps) => {
   const baseLinkClasses =
-    'inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 border border-border bg-transparent hover:bg-surface text-text-secondary hover:text-text-primary';
-  const sizeClasses = mode === 'icon' ? 'h-10 w-10' : 'h-11 px-6 text-body';
+    'inline-flex items-center justify-center whitespace-nowrap rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 bg-transparent hover:bg-surface text-text-secondary hover:text-text-primary';
+  const sizeClasses = mode === 'icon' ? 'h-11 w-11' : 'h-11 px-6 text-body';
 
   return (
-    <div className={cn('flex flex-wrap items-center gap-4', className)} {...props}>
+    <div className={cn('socials flex flex-wrap items-center gap-2', className)} {...props}>
       {githubUrl && (
         <a
           href={githubUrl}
