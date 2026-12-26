@@ -65,7 +65,7 @@ export const LoadingScreen = ({ onComplete }: LoadingScreenProps) => {
     <motion.div
       className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-background"
       exit={{ opacity: 0 }}
-      transition={{ duration: 0.4, ease: 'easeInOut' }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.4, ease: 'easeInOut' }}
     >
       <div className="flex flex-col items-center">
         

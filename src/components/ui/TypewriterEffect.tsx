@@ -1,82 +1,45 @@
-import { useState, useEffect } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 
-const TITLES = [
-  "Software Developer"
-];
+const TYPE_SPEED = 280
+const DELETE_SPEED = 200
+const PAUSE_DURATION = 2800
+const PAUSE_EMPTY_DURATION = 1300
 
-const TYPE_SPEED = 280;
-const DELETE_SPEED = 200;
-const PAUSE_DURATION = 2800;
-const PAUSE_EMPTY_DURATION = 1300;
-
-export const TypewriterEffect = () => {
-  const prefersReducedMotion = useReducedMotion();
-  const [titleIndex, setTitleIndex] = useState(0);
-  const [text, setText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
+export function TypewriterEffect({ text: title }: { text: string }) {
+  const reduced = useReducedMotion()
+  const [text, setText] = useState('')
+  const [deleting, setDeleting] = useState(false)
 
   useEffect(() => {
-    if (prefersReducedMotion) {
-      setText(TITLES[0]);
-      return;
-    }
-
-    const currentTitle = TITLES[titleIndex];
-    let timeoutId: ReturnType<typeof setTimeout>;
-
-    if (isDeleting) {
-      if (text === "") {
-        setIsDeleting(false);
-        setTitleIndex((prev) => (prev + 1) % TITLES.length);
+    if (reduced) return
+    const delay = deleting
+      ? text ? DELETE_SPEED : 0
+      : text === title ? PAUSE_DURATION : text ? TYPE_SPEED : PAUSE_EMPTY_DURATION
+    const timer = window.setTimeout(() => {
+      if (deleting) {
+        if (text) setText(title.substring(0, text.length - 1))
+        else setDeleting(false)
+      } else if (text === title) {
+        setDeleting(true)
       } else {
-        timeoutId = setTimeout(() => {
-          setText(currentTitle.substring(0, text.length - 1));
-        }, DELETE_SPEED);
+        setText(title.substring(0, text.length + 1))
       }
-    } else {
-      if (text === currentTitle) {
-        timeoutId = setTimeout(() => {
-          setIsDeleting(true);
-        }, PAUSE_DURATION);
-      } else {
-        const nextSpeed = text === "" ? PAUSE_EMPTY_DURATION : TYPE_SPEED;
-        timeoutId = setTimeout(() => {
-          setText(currentTitle.substring(0, text.length + 1));
-        }, nextSpeed);
-      }
-    }
-
-    return () => clearTimeout(timeoutId);
-  }, [text, isDeleting, titleIndex, prefersReducedMotion]);
-
-  // Find the longest title to reserve space
-  const longestTitle = [...TITLES].sort((a, b) => b.length - a.length)[0];
+    }, delay)
+    return () => window.clearTimeout(timer)
+  }, [text, deleting, title, reduced])
 
   return (
     <span className="relative inline-block text-left">
-      {/* Invisible placeholder to reserve width and prevent layout shift */}
-      <span className="invisible">
-        {longestTitle}
-        <span className="inline-block ml-1">|</span>
-      </span>
-      {/* Actual animated text */}
-      <span 
-        className="absolute top-0 left-0 w-full h-full"
-        style={{ color: 'var(--color-primary)', opacity: 0.8 }}
-      >
-        {text}
-        {!prefersReducedMotion && (
-          <motion.span
-            animate={{ opacity: [1, 0, 1] }}
-            transition={{ repeat: Infinity, duration: 1.4, ease: "linear" }}
-            className="inline-block font-light ml-1"
-            style={{ color: 'var(--color-primary)' }}
-          >
-            |
-          </motion.span>
+      <span className="invisible" aria-hidden="true">{title}<span className="inline-block ml-1">|</span></span>
+      <span className="absolute top-0 left-0 w-full h-full" style={{ color: 'var(--color-primary)', opacity: 0.8 }}>
+        {reduced ? title : text}
+        {!reduced && (
+          <motion.span aria-hidden="true" animate={{ opacity: [1, 0, 1] }}
+            transition={{ repeat: Infinity, duration: 1.4, ease: 'linear' }}
+            className="inline-block font-light ml-1" style={{ color: 'var(--color-primary)' }}>|</motion.span>
         )}
       </span>
     </span>
-  );
-};
+  )
+}
