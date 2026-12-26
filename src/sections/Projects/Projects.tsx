@@ -1,234 +1,178 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import type { PanInfo } from 'framer-motion';
-import { Section } from '@/components/layout/Section';
-import { Container } from '@/components/layout/Container';
-import { PageTransition } from '@/components/layout/PageTransition';
-import { SectionHeading } from '@/components/portfolio/SectionHeading';
-import { ProjectCard } from '@/components/portfolio/ProjectCard';
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import {
+  animate, motion, useInView, useMotionValue, useReducedMotion, useTransform,
+  type MotionValue,
+} from 'framer-motion'
+import { ProjectCard } from '@/components/portfolio/ProjectCard'
+import { ProjectDetail } from '@/components/portfolio/ProjectDetail'
+import { SectionHeading } from '@/components/portfolio/SectionHeading'
+import { ScrollReveal, RevealItem } from '@/components/portfolio/ScrollReveal'
+import { projects } from '@/data/projects'
+import type { Project } from '@/types/project'
 
+const count = projects.length
+const isCardAction = (target: EventTarget) =>
+  target instanceof Element && !!target.closest('.project-actions :is(button, a)')
+const wrap = (value: number) => ((value % count) + count) % count
+const distance = (value: number) => wrap(value + count / 2) - count / 2
 
-const scrollVariants: any = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { 
-    opacity: 1, 
-    y: 0,
-    transition: { duration: 0.6, ease: 'easeOut' }
-  }
-};
+interface SlideProps {
+  index: number
+  active: number
+  position: MotionValue<number>
+  onSelect: () => void
+  onOpen: () => void
+}
 
-type Project = {
-  id: string;
-  metadata: string;
-  title: string;
-  description: string;
-  technologies: string[];
-  githubUrl: string;
-  imageUrl?: string;
-  features: string[];
-  gradientClass?: string;
-  chipHoverClass?: string;
-};
-
-const projectsData: Project[] = [
-  {
-    id: 'medical-chatbot',
-    metadata: "AI Application",
-    title: "Medical Chatbot",
-    imageUrl: "/images/projects/medical-chatbot.png",
-    description: "A specialized Deep Learning application utilizing Retrieval-Augmented Generation (RAG) to provide highly accurate medical information. Engineered robust knowledge retrieval pipelines and developed an intuitive interface to bridge the gap between complex medical data and user accessibility. Developed in a team of 2.",
-    technologies: ['Python', 'Deep Learning', 'RAG', 'NLP'],
-    githubUrl: "#",
-    features: [
-      "RAG-based knowledge retrieval architecture",
-      "Deep learning NLP integration",
-      "Intuitive medical information interface"
-    ],
-    gradientClass: 'from-white/[0.03] to-transparent',
-    chipHoverClass: 'hover:border-white/20 hover:text-text-primary hover:bg-white/5 transition-colors'
-  },
-  {
-    id: 'easy-bus',
-    metadata: "Web Platform",
-    title: "Easy Bus",
-    imageUrl: "/images/projects/easy-bus.png",
-    description: "A comprehensive role-based web application for bus tracking and seat reservation. Features a secure admin dashboard for fleet management and a streamlined frontend for seamless user bookings. Developed in a team of 4 (Sep 2023 – Jan 2024).",
-    technologies: ['Django', 'JavaScript', 'PostgreSQL'],
-    githubUrl: "#",
-    features: [
-      "Role-based access control",
-      "Admin fleet management dashboard",
-      "Streamlined booking interface"
-    ],
-    gradientClass: 'from-white/[0.03] to-transparent',
-    chipHoverClass: 'hover:border-white/20 hover:text-text-primary hover:bg-white/5 transition-colors'
-  },
-  {
-    id: 'premium-portfolio',
-    metadata: "Portfolio Website",
-    title: "Premium Developer Portfolio",
-    imageUrl: "/images/projects/portfolio-preview.png",
-    description: "A premium software developer portfolio engineered with modern frontend technologies. Designed using a comprehensive design system with a strong focus on performance, accessibility, reusable architecture, responsive layouts, and polished user experience.",
-    technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Framer Motion'],
-    githubUrl: "#",
-    features: [
-      "Premium Design System architecture",
-      "Fully responsive UI",
-      "Component-driven architecture",
-      "Accessibility-first implementation",
-      "Smooth animations and micro-interactions"
-    ],
-    gradientClass: 'from-white/[0.03] to-transparent',
-    chipHoverClass: 'hover:border-white/20 hover:text-text-primary hover:bg-white/5 transition-colors'
-  }
-];
-
-export const Projects = () => {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [isHovered, setIsHovered] = useState(false);
-
-  useEffect(() => {
-    if (isHovered) return;
-    const timer = setInterval(() => {
-      handleNext();
-    }, 4500);
-    return () => clearInterval(timer);
-  }, [isHovered, currentIndex]);
-
-  const handleNext = () => {
-    setCurrentIndex((prev) => (prev + 1) % projectsData.length);
-  };
-
-  const handlePrev = () => {
-    setCurrentIndex((prev) => (prev - 1 + projectsData.length) % projectsData.length);
-  };
-
-  const handleDragEnd = (_: any, { offset, velocity }: PanInfo) => {
-    const swipe = Math.abs(offset.x) * velocity.x;
-    if (swipe < -100) {
-      handleNext();
-    } else if (swipe > 100) {
-      handlePrev();
-    }
-  };
-
-  const renderProjectCard = (project: typeof projectsData[0]) => (
-    <ProjectCard
-      title={project.title}
-      technologies={project.technologies}
-      githubUrl={project.githubUrl}
-      imageUrl={project.imageUrl}
-      gradientClass={project.gradientClass}
-      chipHoverClass={project.chipHoverClass}
-      className="w-full h-full"
-    />
-  );
+function Slide({ index, active, position, onSelect, onOpen }: SlideProps) {
+  const project = projects[index]
+  const slot = distance(index - active)
+  // Every card follows the same continuous position. At ±2.5 the card changes
+  // sides, already invisible since ±2, even on a two-step pagination jump.
+  const offset = useTransform(position, value => distance(index - value))
+  const depth = useTransform(offset, Math.abs)
+  const x = useTransform(offset, [-2, -1, 0, 1, 2], ['-200%', '-105%', '0%', '105%', '200%'])
+  const scale = useTransform(depth, [0, 1, 2], [1, 0.9, 0.8])
+  const opacity = useTransform(depth, [0, 1, 2], [1, 0.75, 0])
+  const zIndex = useTransform(depth, value => Math.max(0, Math.round(10 - value * 5)))
 
   return (
-    <PageTransition>
-      <Section id="projects" className="py-16 md:py-24 overflow-hidden" background="transparent">
-        <Container>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            variants={scrollVariants}
-          >
-            <SectionHeading 
-              eyebrow="Featured Work"
-              title="Projects"
-              align="center"
-            />
-          </motion.div>
-          
-          <div 
-            className="relative mt-12 md:mt-16 mb-16 h-[440px] flex items-center justify-center w-full"
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
-            <div className="relative w-full max-w-lg mx-auto flex items-center justify-center h-full">
-              {projectsData.map((project, idx) => {
-                let zIndex = 0;
-                let scale = 0.9;
-                let opacity = 0;
-                let x = '0%';
-                let isClickable = false;
+    <motion.div className="project-slide" style={{ x, scale, opacity, zIndex }}
+      data-slot={slot} inert={Math.abs(slot) > 1}>
+      <ProjectCard project={project} active={slot === 0} onOpen={onOpen} />
+      {Math.abs(slot) === 1 && (
+        <button type="button" className="project-peek" tabIndex={-1}
+          aria-label={'Show ' + project.title} onClick={onSelect} />
+      )}
+    </motion.div>
+  )
+}
 
-                if (idx === currentIndex) {
-                  zIndex = 10;
-                  scale = 1;
-                  opacity = 1;
-                  x = '0%';
-                } else if (idx === (currentIndex - 1 + projectsData.length) % projectsData.length) {
-                  zIndex = 5;
-                  scale = 0.9;
-                  opacity = 0.75;
-                  x = '-105%';
-                  isClickable = true;
-                } else if (idx === (currentIndex + 1) % projectsData.length) {
-                  zIndex = 5;
-                  scale = 0.9;
-                  opacity = 0.75;
-                  x = '105%';
-                  isClickable = true;
-                } else {
-                  zIndex = -1;
-                  scale = 0.8;
-                  opacity = 0;
-                  const diff = (idx - currentIndex + projectsData.length) % projectsData.length;
-                  if (diff > projectsData.length / 2) {
-                     x = '-200%';
-                  } else {
-                     x = '200%';
-                  }
-                }
+export function Projects() {
+  const [target, setTarget] = useState(0)
+  const [selected, setSelected] = useState<Project | null>(null)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const [dragging, setDragging] = useState(false)
+  const stage = useRef<HTMLDivElement>(null)
+  const gesture = useRef<{ id: number; x: number; y: number; start: number; time: number } | null>(null)
+  const position = useMotionValue(0)
+  const reduced = useReducedMotion()
+  const visible = useInView(stage, { amount: 0.25 })
+  const active = wrap(target)
+  const paused = reduced || !visible || hovered || focused || dragging || !!selected
 
-                return (
-                  <motion.div
-                    key={project.id}
-                    className="absolute w-full h-full flex items-center justify-center"
-                    animate={{ x, scale, opacity, zIndex }}
-                    transition={{ duration: 1.4, ease: "easeInOut" }}
-                    onClick={() => {
-                      if (isClickable) {
-                        if (idx === (currentIndex - 1 + projectsData.length) % projectsData.length) handlePrev();
-                        if (idx === (currentIndex + 1) % projectsData.length) handleNext();
-                      }
-                    }}
-                    drag={idx === currentIndex ? "x" : false}
-                    dragConstraints={{ left: 0, right: 0 }}
-                    dragElastic={1}
-                    onDragEnd={idx === currentIndex ? handleDragEnd : undefined}
-                    whileHover={idx === currentIndex ? { y: -4, transition: { duration: 0.3 } } : {}}
-                    style={{ 
-                      cursor: idx === currentIndex ? 'grab' : isClickable ? 'pointer' : 'default',
-                      pointerEvents: (idx === currentIndex || isClickable) ? 'auto' : 'none'
-                    }}
-                  >
-                    {renderProjectCard(project)}
-                  </motion.div>
-                );
-              })}
-            </div>
+  useEffect(() => {
+    if (dragging) return
+    if (reduced) {
+      position.jump(target)
+      return
+    }
+    const glide = animate(position, target, { duration: 1.1, ease: 'easeInOut' })
+    return () => glide.stop()
+  }, [position, target, reduced, dragging])
+
+  useEffect(() => {
+    if (paused) return
+    const timer = window.setTimeout(() => setTarget(current => current + 1), 3400)
+    return () => window.clearTimeout(timer)
+  }, [paused, target])
+
+  function move(steps: number) {
+    if (dragging) return
+    // Don't leave keyboard focus inside a card that's about to become inert.
+    if (stage.current?.contains(document.activeElement)) stage.current.focus({ preventScroll: true })
+    setTarget(current => current + steps)
+  }
+
+  function beginSwipe(event: PointerEvent<HTMLDivElement>) {
+    if (!event.isPrimary || event.button !== 0) return
+    gesture.current = {
+      id: event.pointerId, x: event.clientX, y: event.clientY,
+      start: position.get(), time: event.timeStamp,
+    }
+  }
+
+  function swipe(event: PointerEvent<HTMLDivElement>) {
+    const start = gesture.current
+    if (!start || start.id !== event.pointerId) return
+    const dx = event.clientX - start.x
+    if (!dragging) {
+      if (Math.abs(dx) < 8) return
+      if (Math.abs(dx) < Math.abs(event.clientY - start.y)) {
+        gesture.current = null
+        return
+      }
+      event.currentTarget.setPointerCapture(start.id)
+      position.stop()
+      setDragging(true)
+    }
+    if (!reduced) {
+      const delta = Math.max(-1, Math.min(1, dx / event.currentTarget.clientWidth))
+      position.set(start.start - delta)
+    }
+  }
+
+  function endSwipe(event: PointerEvent<HTMLDivElement>) {
+    // On touch, taking capture from an image or SVG bubbles its own loss event.
+    if (event.type === 'lostpointercapture' && event.target !== event.currentTarget) return
+    const start = gesture.current
+    if (!start || start.id !== event.pointerId) return
+    gesture.current = null
+    if (!dragging) return
+    const dx = event.clientX - start.x
+    const speed = Math.abs(dx) / Math.max(1, event.timeStamp - start.time)
+    const advance = Math.abs(dx) > 45 || (Math.abs(dx) > 16 && speed > 0.4)
+    if (advance && event.type === 'pointerup') setTarget(current => current - Math.sign(dx))
+    setDragging(false)
+  }
+
+  return (
+    <section id="projects" className="band" aria-label="Projects" aria-roledescription="carousel">
+      <ScrollReveal kind="projects">
+        <RevealItem kind="projects"><SectionHeading eyebrow="Featured Work" title="Projects" align="center" className="md:mb-16" /></RevealItem>
+      </ScrollReveal>
+      <ScrollReveal kind="projects">
+      <div className="project-carousel"
+        onKeyDown={event => {
+          if (event.altKey || event.metaKey || event.ctrlKey) return
+          if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+            event.preventDefault()
+            move(event.key === 'ArrowRight' ? 1 : -1)
+          }
+        }}>
+        <RevealItem kind="projects"><div className="project-track">
+          <div className="project-stage" ref={stage} tabIndex={-1}
+            onPointerOver={event => {
+              if (event.pointerType !== 'touch') setHovered(isCardAction(event.target))
+            }}
+            onPointerLeave={() => setHovered(false)}
+            onFocus={event => setFocused(isCardAction(event.target))}
+            onBlur={() => setFocused(false)}
+            onPointerDown={beginSwipe} onPointerMove={swipe}
+            onPointerUp={endSwipe} onPointerCancel={endSwipe} onLostPointerCapture={endSwipe}
+            onDragStart={event => event.preventDefault()}>
+            {projects.map((project, index) => (
+              <Slide key={project.id} index={index} active={active} position={position}
+                onSelect={() => move(distance(index - active))}
+                onOpen={() => setSelected(project)} />
+            ))}
           </div>
-          
-          {/* Navigation Controls */}
-          <div className="flex justify-center items-center mt-8 pointer-events-auto">
-            <div className="flex gap-2">
-              {projectsData.map((_, idx) => (
-                <button
-                  key={idx}
-                  onClick={() => setCurrentIndex(idx)}
-                  className={`h-2 rounded-full transition-all duration-500 ${
-                    idx === currentIndex ? 'w-8 bg-primary' : 'w-2 bg-border/50 hover:bg-border'
-                  }`}
-                  aria-label={`Go to project ${idx + 1}`}
-                />
-              ))}
-            </div>
-          </div>
-        </Container>
-      </Section>
-    </PageTransition>
-  );
-};
+        </div></RevealItem>
+        <RevealItem kind="projects" delay={0.12}><div className="project-controls">
+          {projects.map((project, index) => (
+            <button key={project.id} type="button" className="project-dot"
+              aria-label={`Go to project ${index + 1}: ${project.title}`}
+              aria-current={active === index ? 'true' : undefined}
+              onClick={() => move(distance(index - active))} />
+          ))}
+        </div></RevealItem>
+        <span className="sr-only" aria-live={paused ? 'polite' : 'off'}>
+          {projects[active].title}, {active + 1} of {count}
+        </span>
+      </div>
+      </ScrollReveal>
+      {selected && <ProjectDetail project={selected} onClose={() => setSelected(null)} />}
+    </section>
+  )
+}
