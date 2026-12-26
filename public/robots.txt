@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: Add Sitemap URL once canonical URL is known
-# Sitemap: TODO: Add Sitemap URL
+Sitemap: https://vaisakhmohan.netlify.app/sitemap.xml
