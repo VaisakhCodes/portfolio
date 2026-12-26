@@ -41,7 +41,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           fullWidth ? 'w-full' : '',
           
           // Variants
-          variant === 'primary' && 'bg-primary text-text-primary hover:bg-primary-hover shadow-sm',
+          variant === 'primary' && 'bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active shadow-sm',
           variant === 'secondary' && 'bg-surface-elevated text-text-primary hover:bg-surface shadow-sm',
           variant === 'outline' && 'border-default border-border bg-transparent hover:bg-surface text-text-secondary hover:text-text-primary',
           variant === 'ghost' && 'bg-transparent hover:bg-surface text-text-secondary hover:text-text-primary',

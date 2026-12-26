@@ -1,12 +1,9 @@
 export const colors = {
   primary: {
-    DEFAULT: '#7C3AED',
-    hover: '#6D28D9',
-    active: '#5B21B6',
-    soft: '#A78BFA',
-  },
-  secondary: {
-    cyan: '#06B6D4',
+    DEFAULT: '#D4A017',
+    hover: '#C29112',
+    active: '#AB7F0D',
+    soft: '#D4A017',
   },
   semantic: {
     success: '#10B981',
@@ -15,19 +12,19 @@ export const colors = {
     info: '#3B82F6',
   },
   neutral: {
-    background: '#0B1120',
-    surface1: '#111827',
-    surface2: '#1F2937',
-    surface3: '#374151',
-    border: '#334155',
-    divider: '#475569',
+    background: '#0B0B0C',
+    surface1: '#151515',
+    surface2: '#1A1A1A',
+    surface3: '#262626',
+    border: 'rgba(255,255,255,0.08)',
+    divider: 'rgba(255,255,255,0.12)',
   },
   typography: {
-    primary: '#F8FAFC',
-    secondary: '#CBD5E1',
-    muted: '#94A3B8',
-    disabled: '#64748B',
-    inverse: '#0F172A',
+    primary: '#F5F3EE',
+    secondary: '#AFA99F',
+    muted: '#928D84',
+    disabled: '#4B5563',
+    inverse: '#0B0B0C',
   },
   overlay: {
     modal: 'rgba(0,0,0,0.60)',

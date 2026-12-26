@@ -1,5 +1,5 @@
 export const fontFamilies = {
-  primary: ['Inter', 'system-ui', 'sans-serif'],
+  primary: ['Geist Variable', 'system-ui', 'sans-serif'],
   mono: ['JetBrains Mono', 'monospace'],
 } as const;
 

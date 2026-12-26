@@ -67,6 +67,8 @@ export default {
   				'5': 'var(--chart-5)'
   			},
         'primary-hover': 'var(--color-primary-hover)',
+        'primary-active': 'var(--color-primary-active)',
+        'primary-foreground': 'var(--primary-foreground)',
         surface: 'var(--color-surface)',
         'surface-elevated': 'var(--color-surface-elevated)',
         'text-primary': 'var(--color-text-primary)',
@@ -78,6 +80,7 @@ export default {
         info: 'var(--color-info)'
   		},
       fontFamily: {
+        sans: 'var(--font-family-primary)',
         primary: 'var(--font-family-primary)',
         mono: 'var(--font-family-mono)',
       },

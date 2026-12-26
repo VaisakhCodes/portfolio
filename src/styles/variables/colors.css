@@ -5,8 +5,6 @@
   --primitive-primary-active: #AB7F0D;
   --primitive-primary-soft: #D4A017;
 
-  --primitive-secondary-cyan: #06B6D4;
-
   --primitive-neutral-background: #0B0B0C;
   --primitive-neutral-surface1: #151515;
   --primitive-neutral-surface2: #1A1A1A;
@@ -14,9 +12,9 @@
   --primitive-neutral-border: rgba(255,255,255,0.08);
   --primitive-neutral-divider: rgba(255,255,255,0.12);
 
-  --primitive-typography-primary: #F3F4F6;
-  --primitive-typography-secondary: #9CA3AF;
-  --primitive-typography-muted: #6B7280;
+  --primitive-typography-primary: #F5F3EE;
+  --primitive-typography-secondary: #AFA99F;
+  --primitive-typography-muted: #928D84;
   --primitive-typography-disabled: #4B5563;
   --primitive-typography-inverse: #0B0B0C;
 
@@ -28,6 +26,10 @@
   /* Semantic Colors */
   --color-primary: var(--primitive-primary-default);
   --color-primary-hover: var(--primitive-primary-hover);
+  --color-primary-active: var(--primitive-primary-active);
+  --color-primary-soft: var(--primitive-primary-soft);
+  --color-text-inverse: var(--primitive-typography-inverse);
+  --color-surface3: var(--primitive-neutral-surface3);
   --color-background: var(--primitive-neutral-background);
   --color-surface: var(--primitive-neutral-surface1);
   --color-surface-elevated: var(--primitive-neutral-surface2);
